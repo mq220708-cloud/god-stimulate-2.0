@@ -516,7 +516,7 @@ function mkTerrain(seed){NATVER++;const[n,c0]=SZ[CFG.size];N=H=n;C=c0;const NH=N
  // Mountain foothills grow irregular skirts from ridge cells into nearby elevated grassland.
  const mountainDist=new Uint8Array(NH).fill(255),mountainQ=new Int32Array(NH);let mountainHead=0,mountainTail=0;
  for(const i of land)if(tt[i]===6){mountainDist[i]=0;mountainQ[mountainTail++]=i;}
- while(mountainHead<mountainTail){const i=mountainQ[mountainHead++],d=mountainDist[i];if(d>=3)continue;const x=i%N,y=i/N|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx0=x+dx,yy0=y+dy;if(xx0<0||yy0<0||xx0>=N||yy0>=H)continue;const j=yy0*N+xx0;if(mountainDist[j]>d+1){mountainDist[j]=d+1;mountainQ[mountainTail++]=j;}}}
+ while(mountainHead<mountainTail){const i=mountainQ[mountainHead++],d=mountainDist[i];if(d>=3)continue;const x=i%N,y=i/N|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx0=x+dx,yy0=y+dy;if(xx0<0||yy0<0||xx0>=N||yy0>=H)continue;const j=yy0*N+xx0;if(tt[j]>=2&&mountainDist[j]>d+1){mountainDist[j]=d+1;mountainQ[mountainTail++]=j;}}}
  const foothillRng=rngS(seed+'foothill-skirts');for(const i of land)if(tt[i]===3&&mountainDist[i]>0&&mountainDist[i]<=2&&el[i]>.12){const skirt=mountainDist[i]===1?(.68+rg[i]*.18+el[i]*.12):(.18+rg[i]*.2+el[i]*.18);if(foothillRng()<skirt)tt[i]=5;}
 
  const top=(cd0,sc,f)=>{if(f<=0||!cd0.length)return new Set();const th=qn(cd0.map(sc),1-f);return new Set(cd0.filter(i=>sc(i)>=th))};
