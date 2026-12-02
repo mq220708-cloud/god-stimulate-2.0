@@ -799,6 +799,11 @@ function drawNature(){
    // Dark outer foliage establishes a recognisable, irregular canopy silhouette.
    g.fillStyle=dark;
    for(const a of lobes)g.fillRect(x+a[0]*w*scale,y+a[1]*scale,a[2]*w*scale,a[3]*scale);
+   // Break the boxy outline with stepped notches and uneven branch tips.
+   g.clearRect(x-w*.43*scale,y+3*scale,2*scale,2*scale);
+   g.clearRect(x+w*.34*scale,y+2*scale,2*scale,2*scale);
+   g.fillStyle=dark;g.fillRect(x-w*.34*scale,y+9*scale,3*scale,2*scale);
+   g.fillRect(x+w*.22*scale,y+9*scale,3*scale,2*scale);
    // Overlapping mid-tone clusters give the crown depth instead of a single flat block.
    g.fillStyle=mid;
    g.fillRect(x-w*.24*scale,y+2*scale,w*.43*scale,4*scale);
