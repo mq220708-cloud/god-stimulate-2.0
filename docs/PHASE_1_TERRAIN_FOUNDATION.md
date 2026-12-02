@@ -26,6 +26,14 @@ Nâng cấp lớp nền địa hình Canvas 2D theo phong cách WorldBox-inspire
 - Vẽ lớp phủ mặt đất trước cây lớn để không che thân và tán cây.
 - Bỏ qua mặt nước, lòng sông và đỉnh núi cao; số lượng chi tiết được giới hạn theo xác suất để tránh phủ kín bản đồ.
 
+### Lượt 4 — Núi, đồi, mép nước và tán rừng
+
+- Bổ sung các lớp đỉnh nhọn, gờ đá, mặt khuất và vết nứt cho ô núi; vùng núi tuyết có thêm tuyết phủ và sắc xanh băng.
+- Tạo thêm đường địa tầng đứt đoạn và sỏi đá trên đồi, phân biệt đồi cỏ, đồi khô, đồi tuyết và đồi đá.
+- Phân biệt vân nước nông với nước sâu bằng các vệt phản sáng; bổ sung các dấu bọt và cát ẩm rời ở cạnh bãi cát giáp nước.
+- Vẽ lại tán cây theo nhiều cụm pixel chồng lớp, biến thể hình dáng theo seed; bổ sung mảng sáng/tối và cành/thân cây để giảm cảm giác cây bị đóng dấu giống hệt nhau.
+- Giữ cách chọn vị trí cây và mật độ hiện có, không tăng số cây hàng loạt để tránh che kín địa hình hoặc tăng tải render không cần thiết.
+
 ### Lượt 2 — Chuyển tiếp giữa biome
 
 - Phân loại nhóm bề mặt cho nước, bãi cát, đồng cỏ, sa mạc, tuyết, đầm lầy, rừng mùa thu, đất đá, rừng ôn đới, rừng rậm, đồi và núi.
@@ -42,10 +50,11 @@ Nâng cấp lớp nền địa hình Canvas 2D theo phong cách WorldBox-inspire
 
 ## Kiểm tra
 
-- Đã kiểm tra cú pháp JavaScript của toàn bộ script trong `index.html` bằng bước parse/compile sau lượt 1 và lượt 2.
-- Đã kiểm tra hàm chuyển tiếp biome với các ô mẫu và xác nhận kết quả xác định theo cùng đầu vào.
-- Cần kiểm tra trực quan trên trình duyệt và Android: bờ biển, sông, từng biome, bản đồ lớn 176×176 / 256×256 / 384×384, zoom 1×–5×.
-- Cần kiểm tra thời gian sinh bản đồ và FPS sau khi bản đồ render hoàn tất.
+- Đã parse/compile toàn bộ JavaScript trong `index.html` thành công sau lượt nâng cấp địa hình mới.
+- Đã chạy smoke test các hàm vẽ địa hình, chi tiết địa hình và lớp thiên nhiên trên bản đồ mẫu 24×24 có đủ nhóm nước, bãi cát, đồng cỏ, rừng, đồi và núi.
+- Các lệnh vẽ của `tileDetail()` và `drawNature()` trong smoke test trả về tọa độ hữu hạn; không phát hiện kích thước hoặc tọa độ NaN/Infinity.
+- Chưa có xác nhận trực quan trên trình duyệt/Android. Cần kiểm tra bờ biển, sông, từng biome, bản đồ 176×176 / 256×256 / 384×384 và zoom 1×–5× trên thiết bị thật.
+- Cần đo thời gian sinh bản đồ và FPS sau khi bản đồ render hoàn tất.
 
 ## Việc tiếp theo trong Phase 1
 
