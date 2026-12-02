@@ -4,7 +4,10 @@
 
 Nâng cấp lớp nền địa hình Canvas 2D theo phong cách WorldBox-inspired pixel art, đồng thời giữ nguyên logic mô phỏng, dữ liệu quốc gia, chiến tranh, ngoại giao và lưu/tải.
 
-## Thay đổi trong lượt triển khai đầu tiên
+## Thay đổi đã triển khai
+
+### Lượt 1 — Nâng cấp bề mặt địa hình
+
 
 - Thay các đường viền trắng liền mạch quanh bờ biển bằng dải nước nông và bọt sóng rời, có biến thiên theo seed.
 - Tạo dải cát ẩm ở phía tiếp giáp mặt nước để bờ biển có chiều sâu hơn.
@@ -12,6 +15,13 @@ Nâng cấp lớp nền địa hình Canvas 2D theo phong cách WorldBox-inspire
 - Vẽ lòng sông theo hướng nối các ô sông lân cận, có màu nước sáng và bờ tối.
 - Thêm các lớp texture phụ có tính xác định (deterministic) theo chỉ số ô, không dùng random mới ở mỗi lần vẽ.
 - Giữ nguyên pipeline render theo từng chunk và các lớp cây cối/động vật hiện có.
+
+### Lượt 2 — Chuyển tiếp giữa biome
+
+- Phân loại nhóm bề mặt cho nước, bãi cát, đồng cỏ, sa mạc, tuyết, đầm lầy, rừng mùa thu, đất đá, rừng ôn đới, rừng rậm, đồi và núi.
+- Thêm lớp dither pixel nhỏ ở ranh giới các biome liền kề, pha màu giữa hai nhóm địa hình thay vì tạo đường viền cứng.
+- Dựa trên seed/chỉ số ô để ranh giới luôn ổn định, không nhấp nháy mỗi lần vẽ.
+- Chỉ xử lý các ô đất liền kề; không làm thay đổi dữ liệu địa hình gốc hay thuật toán sinh thế giới.
 
 ## Phạm vi không thay đổi
 
@@ -22,7 +32,8 @@ Nâng cấp lớp nền địa hình Canvas 2D theo phong cách WorldBox-inspire
 
 ## Kiểm tra
 
-- Đã kiểm tra cú pháp JavaScript của toàn bộ script trong `index.html` bằng bước parse/compile.
+- Đã kiểm tra cú pháp JavaScript của toàn bộ script trong `index.html` bằng bước parse/compile sau lượt 1 và lượt 2.
+- Đã kiểm tra hàm chuyển tiếp biome với các ô mẫu và xác nhận kết quả xác định theo cùng đầu vào.
 - Cần kiểm tra trực quan trên trình duyệt và Android: bờ biển, sông, từng biome, bản đồ lớn 176×176 / 256×256 / 384×384, zoom 1×–5×.
 - Cần kiểm tra thời gian sinh bản đồ và FPS sau khi bản đồ render hoàn tất.
 
