@@ -18,6 +18,8 @@ Nâng cấp lớp nền địa hình Canvas 2D theo phong cách WorldBox-inspire
 
 ### Lượt 3 — Thảm thực vật mặt đất
 
+- Bổ sung cây đơn lẻ kích thước nhỏ trên đồng cỏ để tạo vùng chuyển tiếp tự nhiên giữa rừng và đồng bằng; mật độ thấp và có seed ổn định.
+
 - Bổ sung lớp cỏ bụi, hoa dại, lau sậy, cây non và đá vụn theo từng nhóm địa hình.
 - Phân biệt thảm thực vật đồng cỏ, rừng, đầm lầy, vùng khô hạn, đất đá và tuyết.
 - Dùng seed xác định theo thế giới và chỉ số ô để vị trí, màu sắc không thay đổi giữa các lần render.
