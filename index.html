@@ -741,6 +741,47 @@ function drawNature(){
    g.fillStyle=bright;g.fillRect(x-w*.12*scale,y+2*scale,2*scale,2*scale);if(r>.35)g.fillRect(x-w*.3*scale,y+5*scale,2*scale,scale);
   }
  };
+ // Lớp thảm thực vật mặt đất: cỏ bụi, hoa dại, lau sậy và đá vụn.
+ // Vẽ trước tán cây để cây vẫn giữ thứ tự lớp hiển thị.
+ for(let i=0;i<N*H;i++){
+  const t=T[i],v=X[i];if(t<2||t===6||RV[i])continue;
+  const x=i%N,y=i/N|0,h=hash(i),r=(h&65535)/65535;
+  const px=(x+.12+((h>>>8)&255)/255*.72)*C,py=(y+.12+((h>>>16)&255)/255*.72)*C;
+  const dot=(dx,dy,col,w=1,hh=1)=>{g.fillStyle=col;g.fillRect(px+dx*scale,py+dy*scale,Math.max(scale,w*scale),Math.max(scale,hh*scale))};
+  if(t===2){
+   if(r<.12){dot(0,0,'#fff0c8',1,1);dot(1,0,'#bda36f',1,1)}
+   continue;
+  }
+  if(t===3||t===4){
+   const wet=v===3,aut=v===5,dry=v===1,snow=v===2,rock=v===7;
+   const chance=t===4?.72:wet?.68:dry?.22:snow?.08:rock?.12:.48;
+   if(r>chance)continue;
+   const k=(h>>>24)&3;
+   if(snow){
+    dot(0,0,k===0?'#fff':'#c8d8df',k===0?2:1,1);
+    if(k===0)dot(1,1,'#9eb3bf',1,1);
+   }else if(wet){
+    dot(0,0,'#486b43',2,1);dot(1,-1,'#86a96a',1,1);
+    if(k===0){dot(2,0,'#b8c77a',1,2);dot(2,-1,'#d2d68d',1,1)}
+   }else if(dry){
+    if(k<2){dot(0,0,'#b89a59',2,1);dot(1,-1,'#e0c77e',1,1)}
+    else{dot(0,0,'#87944d',1,2);dot(1,-1,'#b7a45c',1,1)}
+   }else if(rock){
+    dot(0,0,'#777b70',2,1);dot(1,-1,'#b1aa91',1,1);
+   }else if(aut){
+    dot(0,0,'#8e5538',2,1);dot(1,-1,'#d58b4d',1,1);
+    if(k===0)dot(2,0,'#c65f39',1,1);
+   }else{
+    const greens=t===4?['#315d36','#477a3d','#78a64e']:['#3e7138','#649448','#8ab45a'];
+    dot(0,0,greens[k%3],2,1);dot(1,-1,k===0?'#b0c96b':'#79a951',1,1);
+    if(k===0){dot(2,0,'#e5d47a',1,1);dot(2,-1,'#fff0a4',1,1)}
+    else if(k===1){dot(2,0,'#d8b6c5',1,1)}
+   }
+  }else if(t===5){
+   if(r<.34){dot(0,0,'#7c8179',2,1);dot(1,-1,'#c0b9a5',1,1)}
+   else if(r<.48){dot(0,0,'#526f45',2,1);dot(1,-1,'#90a75b',1,1)}
+  }
+ }
  for(let i=0;i<N*H;i++){if(T[i]!==4)continue;const x=i%N,y=i/N|0,h=hash(i),r=(h&65535)/65535;let forest=0;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<N&&yy<H&&T[yy*N+xx]===4)forest++}
   const density=forest>=7 ? 0.90 : forest>=4 ? 0.70 : 0.40;if(r>density)continue;
