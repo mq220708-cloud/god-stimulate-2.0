@@ -673,12 +673,27 @@ function tileDetail(i){
  const rnd=()=>{z^=z<<13;z^=z>>>17;z^=z<<5;return(z>>>0)/4294967296};
  const P=(x,y,col,w=1,q=1)=>{tx.fillStyle=col;const u=S(x),v=S(y);tx.fillRect(x0+u,y0+v,Math.max(1,S(x+w)-u),Math.max(1,S(y+q)-v))};
  if(t===0||t===1){
-  const c=t===0?'#2b5b7c':'#68a9c6';
-  for(let k=0;k<4;k++){const x=rnd()*8|0,y=rnd()*9|0;P(x,y,c,1+(rnd()<.35?2:0),1)}
+  const deep=t===0,c=deep?'#2b5b7c':'#68a9c6';
+  for(let k=0;k<(deep?4:6);k++){
+   const x=rnd()*8|0,y=rnd()*9|0;
+   P(x,y,c,1+(rnd()<.48?2:0),1);
+  }
+  if(!deep){
+   for(let k=0;k<2;k++){const x=rnd()*8|0,y=rnd()*9|0;P(x,y,'#b2d9d9',1,1)}
+   P(1,7,'#3b8eae',3,1);
+  }else{
+   P(5,2,'#173e5d',2,1);
+   if(rnd()>.45)P(2,7,'#214967',3,1);
+  }
   return;
  }
  if(t===2){
   for(let k=0;k<8;k++){const x=rnd()*9|0,y=rnd()*9|0;P(x,y,k%3?'#f1dfad':'#c8ad73',1,1)}
+  const shore={l:xi>0&&T[i-1]<2,r:xi<N-1&&T[i+1]<2,u:yi>0&&T[i-N]<2,d:yi<H-1&&T[i+N]<2};
+  if(shore.l){P(0,1,'#b5c6a7',1,2);P(1,6,'#e9dbb2',1,2)}
+  if(shore.r){P(9,2,'#b5c6a7',1,2);P(8,7,'#e9dbb2',1,1)}
+  if(shore.u){P(2,0,'#b5c6a7',2,1);P(7,1,'#e9dbb2',2,1)}
+  if(shore.d){P(1,9,'#b5c6a7',2,1);P(6,8,'#e9dbb2',2,1)}
   return;
  }
  if(t===3){
@@ -695,14 +710,37 @@ function tileDetail(i){
   return;
  }
  if(t===5){
-  const colors=xv===2?['#fff','#d8e4eb','#8fa2b2']:xv===1?['#ead095','#c29b5b','#987344']:xv===7?['#b8bab1','#737b77','#4c5754']:['#b6c989','#7e9954','#536f42'];
-  for(let k=0;k<8;k++){const x=rnd()*9|0,y=2+(rnd()*7|0);P(x,y,colors[k%colors.length],1+(rnd()<.25?1:0),1)}
-  P(1,8,colors[2],3,1);P(7,6,colors[1],2,1);return;
+  const snow=xv===2,dry=xv===1,rock=xv===7;
+  const colors=snow?['#fff','#d8e4eb','#8fa2b2']:dry?['#ead095','#c29b5b','#987344']:rock?['#b8bab1','#737b77','#4c5754']:['#b6c989','#7e9954','#536f42'];
+  for(let k=0;k<9;k++){const x=rnd()*9|0,y=2+(rnd()*7|0);P(x,y,colors[k%colors.length],1+(rnd()<.25?1:0),1)}
+  // Long broken contour lines make a hill feel like a raised landform, not a flat tile.
+  const contour=snow?'#9fb3c0':dry?'#aa824e':rock?'#626d68':'#587345';
+  P(0,7,3,1,contour);P(2,6,2,1,colors[1]);P(6,5,3,1,contour);
+  P(1,8,3,1,colors[2]);P(7,7,2,1,colors[1]);
+  if(rock){P(3,3,1,2,'#e0ded0');P(6,2,2,1,'#d7d6cb')}
+  if(dry){P(4,5,2,1,'#d9b86d');P(7,8,2,1,'#8f6d42')}
+  if(snow){P(2,3,3,1,'#f8fcff');P(6,4,2,1,'#f8fcff')}
+  return;
  }
  if(t===6){
-  const snow=xv===2,colors=snow?['#fff','#dce7ee','#879cab']:['#b2b9b5','#737f79','#3e5049'];
-  for(let k=0;k<9;k++){const x=rnd()*9|0,y=1+(rnd()*8|0);P(x,y,colors[k%colors.length],1+(rnd()<.25?1:0),1)}
-  P(4,1,'#fff',2,1);P(2,6,snow?'#91a5b4':'#445850',3,1);
+  const snow=xv===2,colors=snow?['#fff','#dce7ee','#879cab']:['#d0d4cb','#8d9a92','#43564e'];
+  for(let k=0;k<10;k++){const x=rnd()*9|0,y=1+(rnd()*8|0);P(x,y,colors[k%colors.length],1+(rnd()<.32?2:1),1)}
+  // Jagged summit: layered ledges, a bright crest and a dark lee-side face.
+  P(4,0,2,1,snow?'#fff':'#d8ddd5');
+  P(3,1,4,1,snow?'#f8fcff':'#b8c2ba');
+  P(2,2,2,1,snow?'#eef6fa':'#a5b0a8');P(6,2,2,1,snow?'#d6e2e8':'#78877f');
+  P(1,4,3,1,snow?'#cbd9e2':'#77877e');P(5,4,4,1,snow?'#a5b8c5':'#52645b');
+  P(0,7,4,1,snow?'#8fa3b1':'#354a41');P(6,8,4,1,snow?'#8298a7':'#30443c');
+  // Narrow fractures and scree stay clipped to the tile's 10×10 pixel grid.
+  P(2,5,1,2,snow?'#879eae':'#52645b');P(7,5,1,2,snow?'#748b9a':'#40564c');
+  P(4,6,2,1,snow?'#c5d3dc':'#68796f');
+  if(snow){
+   P(4,0,2,1,'#fff');P(3,1,3,1,'#fff');P(2,2,2,1,'#f8fcff');
+   P(6,3,2,1,'#e7f0f5');P(1,6,2,1,'#d6e2e9');
+  }else{
+   P(3,3,1,2,'#65776e');P(5,5,2,1,'#3b5047');
+   if(rnd()>.42)P(7,2,1,2,'#aeb8ae');
+  }
  }
 }
 function tileMicroDetail(i){const t=T[i],xv=X[i];if(t<2||RV[i])return;const x0=i%N*C,y0=(i/N|0)*C;let z=(Math.imul(i+31,1597334677)^0x85ebca6b)>>>0;const rnd=()=>{z^=z<<13;z^=z>>>17;z^=z<<5;return(z>>>0)/4294967296},P=(x,y,col,w=1,h=1)=>{tx.fillStyle=col;const a=S(x),b=S(y);tx.fillRect(x0+a,y0+b,Math.max(1,S(x+w)-a),Math.max(1,S(y+h)-b))};if(t===2){for(let k=0;k<5;k++){const x=rnd()*9|0,y=rnd()*9|0;P(x,y,k%2?'#f4e5b9':'#cbb77e')}return}if(t===3||t===4){
@@ -723,22 +761,61 @@ function tileMicroDetail(i){const t=T[i],xv=X[i];if(t<2||RV[i])return;const x0=i
 function drawNature(){
  const g=cx,scale=C/10,hash=i=>{let v=(Math.imul(i+1,0x45d9f3b)^((W?.seed||1)*2654435761))>>>0;v=(v^(v>>>16))*0x45d9f3b;return(v^(v>>>16))>>>0};
  const tree=(x,y,kind,size,seed)=>{
-  const r=(seed>>>0)/4294967295,aut=kind===2,pine=kind===1;
-  const w=size===2?17:size===1?14:11,h=size===2?21:size===1?17:14;
+  const r=(seed>>>0)/4294967295,aut=kind===2,pine=kind===1,shape=(seed>>>21)&3;
+  const w=size===2?18:size===1?15:12,h=size===2?22:size===1?18:15;
   const bark=aut?'#69402c':'#60452b';
-  g.fillStyle='rgba(16,35,20,.28)';g.fillRect(x-w*.42*scale,y+(h-3)*scale,w*.9*scale,2*scale);
-  g.fillStyle=bark;g.fillRect(x-scale,y+(h-7)*scale,2*scale,7*scale);
-  g.fillStyle='#987044';g.fillRect(x,y+(h-6)*scale,scale,4*scale);
+  g.fillStyle='rgba(16,35,20,.30)';g.fillRect(x-w*.46*scale,y+(h-3)*scale,w*.94*scale,2*scale);
+  // Trunk and short branches are placed behind the crown.
+  g.fillStyle=bark;g.fillRect(x-scale,y+(h-9)*scale,2*scale,9*scale);
+  g.fillStyle='#987044';g.fillRect(x,y+(h-7)*scale,scale,5*scale);
+  if(!pine){
+   g.fillStyle=bark;
+   g.fillRect(x-3*scale,y+(h-12)*scale,scale,5*scale);
+   g.fillRect(x+2*scale,y+(h-13)*scale,scale,5*scale);
+  }
   if(pine){
-   const levels=[[w*.35,0,w*.3,3],[w*.23,3,w*.54,4],[w*.1,7,w*.8,4],[0,11,w,4]];
-   for(let j=levels.length-1;j>=0;j--){const a=levels[j];g.fillStyle='#174b2d';g.fillRect(x-w/2*scale+a[0]*scale,y+a[1]*scale,a[2]*scale,a[3]*scale)}
-   g.fillStyle='#2d7c3c';g.fillRect(x-2*scale,y+2*scale,4*scale,3*scale);g.fillRect(x-4*scale,y+7*scale,4*scale,2*scale);g.fillStyle='#69a94c';g.fillRect(x-scale,y+scale,2*scale,2*scale);
+   const layers=shape===0?[[.34,0,.32,3],[.25,3,.50,4],[.12,7,.76,4],[0,11,1,4]]:[[.30,0,.40,3],[.18,3,.64,4],[.06,7,.88,4],[0,11,1,4]];
+   for(let j=layers.length-1;j>=0;j--){
+    const a=layers[j];g.fillStyle=j===3?'#123f29':j===2?'#174b2d':'#205b34';
+    g.fillRect(x-w/2*scale+w*a[0]*scale,y+a[1]*scale,w*a[2]*scale,a[3]*scale);
+   }
+   g.fillStyle='#2d7c3c';g.fillRect(x-2*scale,y+2*scale,4*scale,3*scale);
+   g.fillRect(x-4*scale,y+7*scale,4*scale,2*scale);
+   g.fillStyle='#69a94c';g.fillRect(x-scale,y+scale,2*scale,2*scale);
+   g.fillStyle='#397b43';g.fillRect(x+2*scale,y+9*scale,2*scale,2*scale);
+   if(r>.66){g.fillStyle='#b8cf87';g.fillRect(x-2*scale,y+3*scale,2*scale,scale)}
   }else{
-   const dark=aut?'#743b2b':'#28552f',mid=aut?'#b85b35':kind===3?'#387b42':'#43853d',light=aut?'#df8743':kind===3?'#70a94a':'#78b84d',bright=aut?'#f0ad58':'#a6d365';
-   g.fillStyle=dark;g.fillRect(x-w*.28*scale,y+scale,w*.56*scale,3*scale);g.fillRect(x-w*.42*scale,y+4*scale,w*.84*scale,5*scale);g.fillRect(x-w*.34*scale,y+9*scale,w*.68*scale,3*scale);
-   g.fillStyle=mid;g.fillRect(x-w*.25*scale,y+2*scale,w*.5*scale,3*scale);g.fillRect(x-w*.38*scale,y+5*scale,w*.76*scale,4*scale);g.fillRect(x-w*.28*scale,y+9*scale,w*.56*scale,2*scale);
-   g.fillStyle=light;g.fillRect(x-w*.2*scale,y+2*scale,w*.25*scale,2*scale);g.fillRect(x-w*.34*scale,y+5*scale,w*.25*scale,2*scale);g.fillRect(x+2*scale,y+6*scale,w*.22*scale,2*scale);
-   g.fillStyle=bright;g.fillRect(x-w*.12*scale,y+2*scale,2*scale,2*scale);if(r>.35)g.fillRect(x-w*.3*scale,y+5*scale,2*scale,scale);
+   const dark=aut?'#743b2b':kind===3?'#285c36':'#28552f';
+   const mid=aut?'#b85b35':kind===3?'#387b42':'#43853d';
+   const light=aut?'#df8743':kind===3?'#70a94a':'#78b84d';
+   const bright=aut?'#f0ad58':'#a6d365';
+   const lobes=shape===0?
+    [[-.25,0,.50,4],[-.42,3,.48,5],[-.02,2,.48,6],[.25,4,.34,4],[-.30,8,.62,3]]:
+    shape===1?
+    [[-.18,0,.42,4],[-.45,3,.50,5],[-.05,2,.55,5],[.30,3,.34,5],[-.22,8,.52,3]]:
+    shape===2?
+    [[-.30,1,.54,4],[-.48,4,.50,4],[-.02,2,.52,5],[.28,5,.36,4],[-.30,8,.60,3]]:
+    [[-.22,0,.46,4],[-.40,3,.44,5],[.00,2,.54,5],[.32,4,.30,4],[-.24,8,.56,3]];
+   // Dark outer foliage establishes a recognisable, irregular canopy silhouette.
+   g.fillStyle=dark;
+   for(const a of lobes)g.fillRect(x+a[0]*w*scale,y+a[1]*scale,a[2]*w*scale,a[3]*scale);
+   // Overlapping mid-tone clusters give the crown depth instead of a single flat block.
+   g.fillStyle=mid;
+   g.fillRect(x-w*.24*scale,y+2*scale,w*.43*scale,4*scale);
+   g.fillRect(x-w*.40*scale,y+5*scale,w*.43*scale,3*scale);
+   g.fillRect(x-w*.02*scale,y+4*scale,w*.43*scale,4*scale);
+   g.fillRect(x+w*.18*scale,y+6*scale,w*.22*scale,2*scale);
+   g.fillStyle=light;
+   g.fillRect(x-w*.18*scale,y+2*scale,w*.22*scale,2*scale);
+   g.fillRect(x-w*.34*scale,y+5*scale,w*.20*scale,2*scale);
+   g.fillRect(x+2*scale,y+5*scale,w*.20*scale,2*scale);
+   g.fillRect(x-w*.20*scale,y+9*scale,w*.24*scale,scale);
+   // Small light pixels vary per tree so repeated crowns do not look stamped.
+   g.fillStyle=bright;
+   g.fillRect(x-w*(.12+(shape%2)*.08)*scale,y+2*scale,2*scale,2*scale);
+   if(r>.28)g.fillRect(x-w*.30*scale,y+5*scale,2*scale,scale);
+   if(r>.62)g.fillRect(x+w*.16*scale,y+7*scale,2*scale,scale);
+   if(aut&&r>.45){g.fillStyle='#f4b65c';g.fillRect(x-w*.04*scale,y+8*scale,2*scale,scale)}
   }
  };
  // Lớp thảm thực vật mặt đất: cỏ bụi, hoa dại, lau sậy và đá vụn.
