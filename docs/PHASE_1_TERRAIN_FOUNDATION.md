@@ -16,6 +16,14 @@ Nâng cấp lớp nền địa hình Canvas 2D theo phong cách WorldBox-inspire
 - Thêm các lớp texture phụ có tính xác định (deterministic) theo chỉ số ô, không dùng random mới ở mỗi lần vẽ.
 - Giữ nguyên pipeline render theo từng chunk và các lớp cây cối/động vật hiện có.
 
+### Lượt 3 — Thảm thực vật mặt đất
+
+- Bổ sung lớp cỏ bụi, hoa dại, lau sậy, cây non và đá vụn theo từng nhóm địa hình.
+- Phân biệt thảm thực vật đồng cỏ, rừng, đầm lầy, vùng khô hạn, đất đá và tuyết.
+- Dùng seed xác định theo thế giới và chỉ số ô để vị trí, màu sắc không thay đổi giữa các lần render.
+- Vẽ lớp phủ mặt đất trước cây lớn để không che thân và tán cây.
+- Bỏ qua mặt nước, lòng sông và đỉnh núi cao; số lượng chi tiết được giới hạn theo xác suất để tránh phủ kín bản đồ.
+
 ### Lượt 2 — Chuyển tiếp giữa biome
 
 - Phân loại nhóm bề mặt cho nước, bãi cát, đồng cỏ, sa mạc, tuyết, đầm lầy, rừng mùa thu, đất đá, rừng ôn đới, rừng rậm, đồi và núi.
