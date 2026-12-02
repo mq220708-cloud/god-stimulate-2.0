@@ -62,3 +62,12 @@ Nâng cấp lớp nền địa hình Canvas 2D theo phong cách WorldBox-inspire
 2. Điều chỉnh mật độ và bảng màu terrain dựa trên kết quả hiển thị thực tế.
 3. Tối ưu vùng render bị thay đổi để không phải vẽ lại toàn bộ bản đồ khi chỉnh sửa địa hình.
 4. Bổ sung bộ kiểm thử hình ảnh cho các kiểu địa hình và bố cục lục địa.
+
+
+### Lượt 3 — Điểm nhấn tự nhiên theo biome
+
+- Thêm cụm hoa dại nhỏ ở đồng cỏ, lau sậy ở vùng ẩm/đầm lầy, cành cây mục phủ rêu trong rừng, đá lộ thiên trên sườn đồi và vỏ sò/sỏi nhỏ ở bãi biển.
+- Mọi chi tiết dùng seed của ô địa hình để giữ vị trí ổn định giữa các lần vẽ; mật độ thấp nhằm tạo điểm nhấn mà không biến mặt đất thành nhiễu.
+- Không thay đổi mật độ cây, dữ liệu biome, thuật toán sinh bản đồ hoặc logic mô phỏng.
+- Tắt nội suy ảnh trên canvas hiển thị và bổ sung `image-rendering: pixelated` để giữ cạnh pixel khi canvas được scale.
+- Kiểm tra parse/compile JavaScript sau cập nhật: PASS. Chưa thay thế kiểm thử trực quan trên thiết bị thật.
