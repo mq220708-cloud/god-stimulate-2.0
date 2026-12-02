@@ -782,11 +782,11 @@ function drawNature(){
    else if(r<.48){dot(0,0,'#526f45',2,1);dot(1,-1,'#90a75b',1,1)}
   }
  }
- for(let i=0;i<N*H;i++){if(T[i]!==4)continue;const x=i%N,y=i/N|0,h=hash(i),r=(h&65535)/65535;let forest=0;
+ for(let i=0;i<N*H;i++){const forestTile=T[i]===4,meadowTile=T[i]===3&&X[i]===0;if(!forestTile&&!meadowTile)continue;const x=i%N,y=i/N|0,h=hash(i),r=(h&65535)/65535;let forest=0;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<N&&yy<H&&T[yy*N+xx]===4)forest++}
-  const density=forest>=7 ? 0.90 : forest>=4 ? 0.70 : 0.40;if(r>density)continue;
-  let winner=true;for(let dy=-1;dy<=1&&winner;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=N||yy>=H)continue;const j=yy*N+xx;if(T[j]!==4)continue;const hj=hash(j);if((hj&65535)<(h&65535)&&((hj>>>18)&3)!==0&&((hj>>>20)&1)===0){winner=false;break}}
-  if(!winner)continue;const size=((h>>>16)&7)===0?2:((h>>>19)&3)===0?0:1,kind=X[i]===4?1:X[i]===5?2:((h>>>23)&3)===0?3:0,ox=((h>>>8)&7)/7-.5,oy=((h>>>11)&7)/7-.5;
+  const density=meadowTile?0.035:(forest>=7 ? 0.90 : forest>=4 ? 0.70 : 0.40);if(r>density)continue;
+  let winner=true;for(let dy=-1;dy<=1&&winner;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=N||yy>=H)continue;const j=yy*N+xx;if(forestTile?T[j]!==4:!(T[j]===3&&X[j]===0))continue;const hj=hash(j);if((hj&65535)<(h&65535)&&((hj>>>18)&3)!==0&&((hj>>>20)&1)===0){winner=false;break}}
+  if(!winner)continue;const size=meadowTile?(((h>>>16)&7)===0?1:0):(((h>>>16)&7)===0?2:((h>>>19)&3)===0?0:1),kind=meadowTile?(((h>>>23)&3)===0?1:0):X[i]===4?1:X[i]===5?2:((h>>>23)&3)===0?3:0,ox=((h>>>8)&7)/7-.5,oy=((h>>>11)&7)/7-.5;
   tree((x+.5+ox*.38)*C,(y+.5+oy*.38)*C,kind,size,h);
  }
 }
