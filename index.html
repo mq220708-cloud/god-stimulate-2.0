@@ -525,7 +525,7 @@ function mkTerrain(seed){NATVER++;const[n,c0]=SZ[CFG.size];N=H=n;C=c0;const NH=N
 function gen(seed,silentRender=false){seed=(seed||'').trim()||Math.random().toString(36).slice(2,8);renderRequested=true;TD=1;renderJob++;renderBusy=true;renderPos=0;renderPhase=0;document.body.classList.toggle('rendering-world',!silentRender);const renderStatus=$('#map-render-status');if(renderStatus){renderStatus.hidden=!!silentRender;if(!silentRender){$('#map-render-fill').style.width='0%';$('#map-render-label').textContent='Đang chuẩn bị thế giới...'}}mkTerrain(seed);TL.width=N*C;TL.height=H*C;cv.width=N*C;cv.height=H*C;TD=1;DQ=[];FX.length=0;SH.length=0;clearN();VER++;OS=null;TLS={};CD={};BL=[];RD=[];LK=0;
  W={year:0,month:0,mana:80,ks:[],factions:[],log:[],sel:0,sp:2,seed,oil:Array.from({length:N*H},(_,i)=>{const h=Math.imul(i+1,2654435761)>>>0;return T[i]>=2&&T[i]<=5&&((h^(h>>>13))%155===0)?60+((h>>>8)%95):0})};log('Hư vô tan biến, thế giới ra đời (seed: '+seed+'). Hãy gieo mầm sự sống!');renderResumeSpeed=silentRender?0:(W.sp||2);W.sp=0;const job=renderJob;requestAnimationFrame(()=>renderChunk(job))}
 // ---- pixel art: vẽ địa hình vào canvas ẩn ----
-const S=v=>Math.round(v*C/10),S2=v=>Math.round(v*C/20),TL=document.createElement('canvas'),tx=TL.getContext('2d');tx.imageSmoothingEnabled=false;let TD=0,DQ=[],renderRequested=false;
+const S=v=>Math.floor(v*C/10),S2=v=>Math.floor(v*C/20),TL=document.createElement('canvas'),tx=TL.getContext('2d');tx.imageSmoothingEnabled=false;let TD=0,DQ=[],renderRequested=false;
 const fer=i=>{const t=T[i],x=X[i];let f=t===3?([1,.1,.12,.35,1,.72,1,.18][x]??1):t===4?(x===4?.75:x===5?.48:.6):t===5?(x===1||x===2||x===7?.2:.5):t===6?.2:FERT[t];if(RV[i])f+=.45;return f};
 const tname=i=>{const t=T[i],x=X[i];return t===0?'Đại dương':t===1?(x===6?'Hồ':'Biển nông'):t===2?'Bãi biển':t===3?(['Đồng cỏ','Sa mạc','Vùng tuyết','Đầm lầy','Đồng cỏ lá đỏ','Đồng đá xám'][x]||'Đồng cỏ'):t===4?(x===4?'Rừng rậm':x===5?'Rừng lá đỏ':'Rừng ôn đới'):t===5?(x===2?'Đồi tuyết':x===1?'Đồi khô':x===7?'Đồi đá':'Đồi'):(x===2?'Núi tuyết':'Núi')};
 const BIOME_EDGE_COLORS={
@@ -674,7 +674,7 @@ function tileDetail(i){
  const P=(x,y,col,w=1,q=1)=>{tx.fillStyle=col;const u=S(x),v=S(y);tx.fillRect(x0+u,y0+v,Math.max(1,S(x+w)-u),Math.max(1,S(y+q)-v))};
  if(t===0||t===1){
   const deep=t===0,c=deep?'#2b5b7c':'#68a9c6';
-  for(let k=0;k<(deep?4:6);k++){
+  for(let k=0;k<(deep?2:3);k++){
    const x=rnd()*8|0,y=rnd()*9|0;
    P(x,y,c,1+(rnd()<.48?2:0),1);
   }
@@ -688,7 +688,7 @@ function tileDetail(i){
   return;
  }
  if(t===2){
-  for(let k=0;k<8;k++){const x=rnd()*9|0,y=rnd()*9|0;P(x,y,k%3?'#f1dfad':'#c8ad73',1,1)}
+  for(let k=0;k<3;k++){const x=rnd()*9|0,y=rnd()*9|0;P(x,y,k%3?'#f1dfad':'#c8ad73',2,1)}
   const shore={l:xi>0&&T[i-1]<2,r:xi<N-1&&T[i+1]<2,u:yi>0&&T[i-N]<2,d:yi<H-1&&T[i+N]<2};
   if(shore.l){P(0,1,'#b5c6a7',1,2);P(1,6,'#e9dbb2',1,2)}
   if(shore.r){P(9,2,'#b5c6a7',1,2);P(8,7,'#e9dbb2',1,1)}
@@ -699,20 +699,20 @@ function tileDetail(i){
  if(t===3){
   const dry=xv===1,wet=xv===3,aut=xv===5,snow=xv===2,rock=xv===7;
   const colors=snow?['#fff','#c8d8e4','#9eb3c4']:dry?['#e8cb83','#c29b51','#f2d99b']:wet?['#8ba96a','#506e50','#c0c77c']:aut?['#d58a48','#a84e32','#7c563b']:rock?['#b9b7a8','#777d78','#555d59']:['#78a951','#4a7d3a','#b1cf6a'];
-  for(let k=0;k<5;k++){const x=rnd()*9|0,y=rnd()*9|0;P(x,y,colors[k%colors.length],1+(rnd()<.18?1:0),1)}
+  for(let k=0;k<3;k++){const x=rnd()*8|0,y=rnd()*8|0;P(x,y,colors[k%colors.length],2,1)}
   if(!dry&&!snow&&!rock){for(let k=0;k<2;k++){const x=rnd()*8|0,y=rnd()*8|0;P(x,y,wet?'#405f49':'#39713a',2,1)}}
   return;
  }
  if(t===4){
   const colors=xv===5?['#a85c36','#d58a48','#74462f']:xv===4?['#1d4b2b','#39754a','#6ba75a']:['#285c32','#4b8841','#77ad53'];
-  for(let k=0;k<7;k++){const x=rnd()*9|0,y=rnd()*9|0;P(x,y,colors[rnd()*colors.length|0],1+(rnd()<.25?1:0),1)}
+  for(let k=0;k<4;k++){const x=rnd()*8|0,y=rnd()*8|0;P(x,y,colors[rnd()*colors.length|0],2,1)}
   if(xv===5){for(let k=0;k<2;k++){const x=rnd()*8|0,y=rnd()*8|0;P(x,y,'#e0a052',2,1)}}
   return;
  }
  if(t===5){
   const snow=xv===2,dry=xv===1,rock=xv===7;
   const colors=snow?['#fff','#d8e4eb','#8fa2b2']:dry?['#ead095','#c29b5b','#987344']:rock?['#b8bab1','#737b77','#4c5754']:['#b6c989','#7e9954','#536f42'];
-  for(let k=0;k<9;k++){const x=rnd()*9|0,y=2+(rnd()*7|0);P(x,y,colors[k%colors.length],1+(rnd()<.25?1:0),1)}
+  for(let k=0;k<5;k++){const x=rnd()*8|0,y=2+(rnd()*6|0);P(x,y,colors[k%colors.length],2,1)}
   // Long broken contour lines make a hill feel like a raised landform, not a flat tile.
   const contour=snow?'#9fb3c0':dry?'#aa824e':rock?'#626d68':'#587345';
   P(0,7,contour,3,1);P(2,6,colors[1],2,1);P(6,5,contour,3,1);
@@ -724,7 +724,7 @@ function tileDetail(i){
  }
  if(t===6){
   const snow=xv===2,colors=snow?['#fff','#dce7ee','#879cab']:['#d0d4cb','#8d9a92','#43564e'];
-  for(let k=0;k<10;k++){const x=rnd()*9|0,y=1+(rnd()*8|0);P(x,y,colors[k%colors.length],1+(rnd()<.32?2:1),1)}
+  for(let k=0;k<6;k++){const x=rnd()*8|0,y=1+(rnd()*7|0);P(x,y,colors[k%colors.length],2,1)}
   // Jagged summit: layered ledges, a bright crest and a dark lee-side face.
   P(4,0,snow?'#fff':'#d8ddd5',2,1);
   P(3,1,snow?'#f8fcff':'#b8c2ba',4,1);
@@ -743,19 +743,19 @@ function tileDetail(i){
   }
  }
 }
-function tileMicroDetail(i){const t=T[i],xv=X[i];if(t<2||RV[i])return;const x0=i%N*C,y0=(i/N|0)*C;let z=(Math.imul(i+31,1597334677)^0x85ebca6b)>>>0;const rnd=()=>{z^=z<<13;z^=z>>>17;z^=z<<5;return(z>>>0)/4294967296},P=(x,y,col,w=1,h=1)=>{tx.fillStyle=col;const a=S(x),b=S(y);tx.fillRect(x0+a,y0+b,Math.max(1,S(x+w)-a),Math.max(1,S(y+h)-b))};if(t===2){for(let k=0;k<5;k++){const x=rnd()*9|0,y=rnd()*9|0;P(x,y,k%2?'#f4e5b9':'#cbb77e')}return}if(t===3||t===4){
+function tileMicroDetail(i){const t=T[i],xv=X[i];if(t<2||RV[i])return;const x0=i%N*C,y0=(i/N|0)*C;let z=(Math.imul(i+31,1597334677)^0x85ebca6b)>>>0;const rnd=()=>{z^=z<<13;z^=z>>>17;z^=z<<5;return(z>>>0)/4294967296},P=(x,y,col,w=1,h=1)=>{tx.fillStyle=col;const a=S(x),b=S(y);tx.fillRect(x0+a,y0+b,Math.max(1,S(x+w)-a),Math.max(1,S(y+h)-b))};if(t===2){for(let k=0;k<3;k++){const x=rnd()*8|0,y=rnd()*8|0;P(x,y,k%2?'#f4e5b9':'#cbb77e',2,1)}return}if(t===3||t===4){
  const z2=(Math.imul(i+17,1103515245)^0x6d2b79f5)>>>0;
  const R2=()=>{z^=z<<13;z^=z>>>17;z^=z<<5;return(z>>>0)/4294967296};
  const P2=(x,y,col,w=1,h=1)=>{tx.fillStyle=col;const a=S2(x),b=S2(y);tx.fillRect(x0+a,y0+b,Math.max(1,S2(x+w)-a),Math.max(1,S2(y+h)-b))};
  const wet=xv===3,base=t===4?(xv===4?['#315f37','#3f7540','#4b8443']:xv===5?['#86563a','#a66a3e','#b77943']:['#47783a','#568741','#65974a']):wet?['#668d53','#789d5d','#4f7548']:['#4c8038','#588b3e','#669748'];
- const count=t===4?20:26;
+ const count=t===4?6:7;
  for(let k=0;k<count;k++){
   const x=R2()*20|0,y=R2()*20|0,p=R2();
   const col=p<.48?base[0]:p<.83?base[1]:base[2];
   P2(x,y,col,1+(R2()<.22?2:0),1+(R2()<.12?1:0));
  }
- if(t===3&&!wet){for(let k=0;k<7;k++){const x=R2()*19|0,y=R2()*19|0;P2(x,y,R2()<.5?'#76a84b':'#3f7437',1,1+(R2()<.4?1:0))}}
- if(t===4){for(let k=0;k<5;k++){const x=R2()*18|0,y=R2()*18|0;P2(x,y,xv===5?'#c18449':'#2e6535',2,1)}}
+ if(t===3&&!wet){for(let k=0;k<3;k++){const x=R2()*19|0,y=R2()*19|0;P2(x,y,R2()<.5?'#76a84b':'#3f7437',1,1+(R2()<.4?1:0))}}
+ if(t===4){for(let k=0;k<2;k++){const x=R2()*18|0,y=R2()*18|0;P2(x,y,xv===5?'#c18449':'#2e6535',2,1)}}
  return
 }if(t===4)return;if(t===5){const snow=xv===2,dry=xv===1,rock=xv===7;const top=snow?'#f7fbff':dry?'#f0d69a':rock?'#c5c7bd':'#c8d9a0',face=snow?'#d3e0e8':dry?'#d0ae6e':rock?'#929b95':'#91a66b',shade=snow?'#8297a6':dry?'#987448':rock?'#4e5c56':'#526b48',deep=snow?'#6e8494':dry?'#7d603d':rock?'#394943':'#3e583e';
  // A clear crest, lit upper slope and dark lower face give each hill a raised silhouette.
@@ -1269,7 +1269,7 @@ function drawCB(){
    }
   }
  }
- const w=Math.max(1.4,C*.22),ed=[];
+ const w=Math.max(1,C*.13),ed=[];
  for(let i=0;i<total;i++){
   if(!O[i])continue;
   const xi=i%N,yi=i/N|0,x=xi*C,y=yi*C,z=CZ[i];
@@ -1280,10 +1280,10 @@ function drawCB(){
   if(edge(yi<H-1?i+N:-1))ed.push([x,y+C-w,C,w]);
  }
  if(!ed.length)return;
- cx.globalAlpha=.8;cx.fillStyle='#1b1b1b';cx.beginPath();
+ cx.globalAlpha=.58;cx.fillStyle='#1b1b1b';cx.beginPath();
  for(const e of ed)cx.rect(e[0]-.7,e[1]-.7,e[2]+1.4,e[3]+1.4);
  cx.fill();
- cx.globalAlpha=1;cx.fillStyle='#fff6c8';cx.beginPath();
+ cx.globalAlpha=.62;cx.fillStyle='#fff6c8';cx.beginPath();
  for(const e of ed)cx.rect(e[0],e[1],e[2],e[3]);
  cx.fill();
 }
