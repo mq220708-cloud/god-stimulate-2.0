@@ -715,8 +715,8 @@ function tileDetail(i){
   for(let k=0;k<9;k++){const x=rnd()*9|0,y=2+(rnd()*7|0);P(x,y,colors[k%colors.length],1+(rnd()<.25?1:0),1)}
   // Long broken contour lines make a hill feel like a raised landform, not a flat tile.
   const contour=snow?'#9fb3c0':dry?'#aa824e':rock?'#626d68':'#587345';
-  P(0,7,3,1,contour);P(2,6,2,1,colors[1]);P(6,5,3,1,contour);
-  P(1,8,3,1,colors[2]);P(7,7,2,1,colors[1]);
+  P(0,7,contour,3,1);P(2,6,colors[1],2,1);P(6,5,contour,3,1);
+  P(1,8,colors[2],3,1);P(7,7,colors[1],2,1);
   if(rock){P(3,3,1,2,'#e0ded0');P(6,2,2,1,'#d7d6cb')}
   if(dry){P(4,5,2,1,'#d9b86d');P(7,8,2,1,'#8f6d42')}
   if(snow){P(2,3,3,1,'#f8fcff');P(6,4,2,1,'#f8fcff')}
@@ -726,20 +726,20 @@ function tileDetail(i){
   const snow=xv===2,colors=snow?['#fff','#dce7ee','#879cab']:['#d0d4cb','#8d9a92','#43564e'];
   for(let k=0;k<10;k++){const x=rnd()*9|0,y=1+(rnd()*8|0);P(x,y,colors[k%colors.length],1+(rnd()<.32?2:1),1)}
   // Jagged summit: layered ledges, a bright crest and a dark lee-side face.
-  P(4,0,2,1,snow?'#fff':'#d8ddd5');
-  P(3,1,4,1,snow?'#f8fcff':'#b8c2ba');
-  P(2,2,2,1,snow?'#eef6fa':'#a5b0a8');P(6,2,2,1,snow?'#d6e2e8':'#78877f');
-  P(1,4,3,1,snow?'#cbd9e2':'#77877e');P(5,4,4,1,snow?'#a5b8c5':'#52645b');
-  P(0,7,4,1,snow?'#8fa3b1':'#354a41');P(6,8,4,1,snow?'#8298a7':'#30443c');
+  P(4,0,snow?'#fff':'#d8ddd5',2,1);
+  P(3,1,snow?'#f8fcff':'#b8c2ba',4,1);
+  P(2,2,snow?'#eef6fa':'#a5b0a8',2,1);P(6,2,snow?'#d6e2e8':'#78877f',2,1);
+  P(1,4,snow?'#cbd9e2':'#77877e',3,1);P(5,4,snow?'#a5b8c5':'#52645b',4,1);
+  P(0,7,snow?'#8fa3b1':'#354a41',4,1);P(6,8,snow?'#8298a7':'#30443c',4,1);
   // Narrow fractures and scree stay clipped to the tile's 10×10 pixel grid.
-  P(2,5,1,2,snow?'#879eae':'#52645b');P(7,5,1,2,snow?'#748b9a':'#40564c');
-  P(4,6,2,1,snow?'#c5d3dc':'#68796f');
+  P(2,5,snow?'#879eae':'#52645b',1,2);P(7,5,snow?'#748b9a':'#40564c',1,2);
+  P(4,6,snow?'#c5d3dc':'#68796f',2,1);
   if(snow){
-   P(4,0,2,1,'#fff');P(3,1,3,1,'#fff');P(2,2,2,1,'#f8fcff');
-   P(6,3,2,1,'#e7f0f5');P(1,6,2,1,'#d6e2e9');
+   P(4,0,'#fff',2,1);P(3,1,'#fff',3,1);P(2,2,'#f8fcff',2,1);
+   P(6,3,'#e7f0f5',2,1);P(1,6,'#d6e2e9',2,1);
   }else{
-   P(3,3,1,2,'#65776e');P(5,5,2,1,'#3b5047');
-   if(rnd()>.42)P(7,2,1,2,'#aeb8ae');
+   P(3,3,'#65776e',1,2);P(5,5,'#3b5047',2,1);
+   if(rnd()>.42)P(7,2,'#aeb8ae',1,2);
   }
  }
 }
